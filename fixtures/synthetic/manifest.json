@@ -1,0 +1,70 @@
+{
+  "seed": 20240301,
+  "mode": "offline-deterministic-fallback",
+  "source": "确定性种子生成器（Synthea 缓存缺失，断网降级）",
+  "license": "Synthea Apache-2.0（仅缓存存在时使用）；降级数据为本脚本合成，无第三方数据",
+  "rows_per_variant": 2200,
+  "variants": [
+    {
+      "id": "v1_std",
+      "file": "v1_std.csv",
+      "rows": 2200,
+      "cols": 9,
+      "encoding": "utf-8",
+      "delimiter": "COMMA",
+      "date_format": "yyyymmdd",
+      "code_digits": "6"
+    },
+    {
+      "id": "v2_space",
+      "file": "v2_space.csv",
+      "rows": 2200,
+      "cols": 9,
+      "encoding": "utf-8",
+      "delimiter": "COMMA",
+      "date_format": "dash",
+      "code_digits": "8"
+    },
+    {
+      "id": "v3_gbk",
+      "file": "v3_gbk.csv",
+      "rows": 2200,
+      "cols": 9,
+      "encoding": "gb18030",
+      "delimiter": "TAB",
+      "date_format": "yyyymmdd",
+      "code_digits": "6"
+    },
+    {
+      "id": "v4_fullwidth",
+      "file": "v4_fullwidth.csv",
+      "rows": 2200,
+      "cols": 9,
+      "encoding": "utf-8",
+      "delimiter": "COMMA",
+      "date_format": "excel",
+      "code_digits": "8"
+    },
+    {
+      "id": "v5_samediff",
+      "file": "v5_samediff.csv",
+      "rows": 2200,
+      "cols": 9,
+      "encoding": "utf-8",
+      "delimiter": "COMMA",
+      "date_format": "dash",
+      "code_digits": "6"
+    },
+    {
+      "id": "v6_dirty",
+      "file": "v6_dirty.csv",
+      "rows": 2200,
+      "cols": 9,
+      "encoding": "gb18030",
+      "delimiter": "TAB",
+      "date_format": "yyyymmdd",
+      "code_digits": "8"
+    }
+  ],
+  "total_rows": 13200
+}

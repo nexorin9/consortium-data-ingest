@@ -1,0 +1,697 @@
+{
+  "_meta": {
+    "用途": "金标准对拍夹具：本产品核心判定（编码结构/日期形态/结算质控/实体绑定）",
+    "来源": "domain/dictionaries/医保结算清单字段规范.md、医保编码规则_ICD与药品.md、domain/cases/settlement_qc_cases.json",
+    "口径": "规则原文直接可推的确定性用例 + 官方案例判定口径；由人工标注，非由被测规则自身生成（避免自证循环）",
+    "负样本数": 25
+  },
+  "cases": [
+    {
+      "case_id": "icd10-p01",
+      "kind": "code_shape",
+      "input": {
+        "value": "A09001",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §1：1字母+2数字+3位数字=6位",
+      "negative": false
+    },
+    {
+      "case_id": "icd10-p02",
+      "kind": "code_shape",
+      "input": {
+        "value": "J45001",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §1：1字母+2数字+3位数字=6位",
+      "negative": false
+    },
+    {
+      "case_id": "icd10-p03",
+      "kind": "code_shape",
+      "input": {
+        "value": "I21901",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §1：1字母+2数字+3位数字=6位",
+      "negative": false
+    },
+    {
+      "case_id": "icd10-p04",
+      "kind": "code_shape",
+      "input": {
+        "value": "E11901",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §1：1字母+2数字+3位数字=6位",
+      "negative": false
+    },
+    {
+      "case_id": "icd10-p05",
+      "kind": "code_shape",
+      "input": {
+        "value": "K35001",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §1：1字母+2数字+3位数字=6位",
+      "negative": false
+    },
+    {
+      "case_id": "icd10-p06",
+      "kind": "code_shape",
+      "input": {
+        "value": "N39001",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §1：1字母+2数字+3位数字=6位",
+      "negative": false
+    },
+    {
+      "case_id": "icd10-p07",
+      "kind": "code_shape",
+      "input": {
+        "value": "R07101",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §1：1字母+2数字+3位数字=6位",
+      "negative": false
+    },
+    {
+      "case_id": "icd10-p08",
+      "kind": "code_shape",
+      "input": {
+        "value": "S06001",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §1：1字母+2数字+3位数字=6位",
+      "negative": false
+    },
+    {
+      "case_id": "icd10-p09",
+      "kind": "code_shape",
+      "input": {
+        "value": "Z99801",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §1：1字母+2数字+3位数字=6位",
+      "negative": false
+    },
+    {
+      "case_id": "icd10-p10",
+      "kind": "code_shape",
+      "input": {
+        "value": "U07101",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §1：1字母+2数字+3位数字=6位",
+      "negative": false
+    },
+    {
+      "case_id": "icd10-n01",
+      "kind": "code_shape",
+      "input": {
+        "value": "A09",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "仅3位类目，缺亚目与延拓"
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §1 类目/亚目/延拓结构",
+      "negative": true
+    },
+    {
+      "case_id": "icd10-n02",
+      "kind": "code_shape",
+      "input": {
+        "value": "a0901",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "小写字母开头，非法"
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §1 类目/亚目/延拓结构",
+      "negative": true
+    },
+    {
+      "case_id": "icd10-n03",
+      "kind": "code_shape",
+      "input": {
+        "value": "A0901",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "7位，超长"
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §1 类目/亚目/延拓结构",
+      "negative": true
+    },
+    {
+      "case_id": "icd10-n04",
+      "kind": "code_shape",
+      "input": {
+        "value": "123456",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "纯数字，ICD-10须1字母+2数字类目"
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §1 类目/亚目/延拓结构",
+      "negative": true
+    },
+    {
+      "case_id": "icd10-n05",
+      "kind": "code_shape",
+      "input": {
+        "value": "A0O90",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "第2/3位出现字母O，非法"
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §1 类目/亚目/延拓结构",
+      "negative": true
+    },
+    {
+      "case_id": "icd10-n06",
+      "kind": "code_shape",
+      "input": {
+        "value": "A09.",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "含点号且不足6位"
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §1 类目/亚目/延拓结构",
+      "negative": true
+    },
+    {
+      "case_id": "icd9-p01",
+      "kind": "code_shape",
+      "input": {
+        "value": "470101",
+        "kind": "ICD9CM3"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §2：6位纯数字",
+      "negative": false
+    },
+    {
+      "case_id": "icd9-p02",
+      "kind": "code_shape",
+      "input": {
+        "value": "389101",
+        "kind": "ICD9CM3"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §2：6位纯数字",
+      "negative": false
+    },
+    {
+      "case_id": "icd9-p03",
+      "kind": "code_shape",
+      "input": {
+        "value": "470201",
+        "kind": "ICD9CM3"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §2：6位纯数字",
+      "negative": false
+    },
+    {
+      "case_id": "icd9-p04",
+      "kind": "code_shape",
+      "input": {
+        "value": "550101",
+        "kind": "ICD9CM3"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §2：6位纯数字",
+      "negative": false
+    },
+    {
+      "case_id": "icd9-p05",
+      "kind": "code_shape",
+      "input": {
+        "value": "810401",
+        "kind": "ICD9CM3"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §2：6位纯数字",
+      "negative": false
+    },
+    {
+      "case_id": "icd9-n01",
+      "kind": "code_shape",
+      "input": {
+        "value": "47.01",
+        "kind": "ICD9CM3"
+      },
+      "expect": {
+        "valid": false
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §2：全部由阿拉伯数字组成的6位码",
+      "negative": true
+    },
+    {
+      "case_id": "icd9-n02",
+      "kind": "code_shape",
+      "input": {
+        "value": "47010",
+        "kind": "ICD9CM3"
+      },
+      "expect": {
+        "valid": false
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §2：全部由阿拉伯数字组成的6位码",
+      "negative": true
+    },
+    {
+      "case_id": "icd9-n03",
+      "kind": "code_shape",
+      "input": {
+        "value": "4701011",
+        "kind": "ICD9CM3"
+      },
+      "expect": {
+        "valid": false
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §2：全部由阿拉伯数字组成的6位码",
+      "negative": true
+    },
+    {
+      "case_id": "icd9-n04",
+      "kind": "code_shape",
+      "input": {
+        "value": "A70101",
+        "kind": "ICD9CM3"
+      },
+      "expect": {
+        "valid": false
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §2：全部由阿拉伯数字组成的6位码",
+      "negative": true
+    },
+    {
+      "case_id": "icd9-n05",
+      "kind": "code_shape",
+      "input": {
+        "value": "47010a",
+        "kind": "ICD9CM3"
+      },
+      "expect": {
+        "valid": false
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §2：全部由阿拉伯数字组成的6位码",
+      "negative": true
+    },
+    {
+      "case_id": "drug-p01",
+      "kind": "code_shape",
+      "input": {
+        "value": "XA01AA02AA03AA04A000000",
+        "kind": "DRUG23"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §4：西药编码23位，第1位大写字母X",
+      "negative": false
+    },
+    {
+      "case_id": "drug-p02",
+      "kind": "code_shape",
+      "input": {
+        "value": "XB01AB00020100200000000",
+        "kind": "DRUG23"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §4：西药编码23位，第1位大写字母X",
+      "negative": false
+    },
+    {
+      "case_id": "drug-n01",
+      "kind": "code_shape",
+      "input": {
+        "value": "J01AA000101001",
+        "kind": "DRUG23"
+      },
+      "expect": {
+        "valid": false
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §4：23位结构",
+      "negative": true
+    },
+    {
+      "case_id": "drug-n02",
+      "kind": "code_shape",
+      "input": {
+        "value": "XJ01AA",
+        "kind": "DRUG23"
+      },
+      "expect": {
+        "valid": false
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §4：23位结构",
+      "negative": true
+    },
+    {
+      "case_id": "drug-n03",
+      "kind": "code_shape",
+      "input": {
+        "value": "X123",
+        "kind": "DRUG23"
+      },
+      "expect": {
+        "valid": false
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件） §4：23位结构",
+      "negative": true
+    },
+    {
+      "case_id": "date-p01",
+      "kind": "date_shape",
+      "input": {
+        "value": "20240301"
+      },
+      "expect": {
+        "known": true,
+        "shape": "YYYYMMDD"
+      },
+      "basis": "domain/dictionaries/医保结算清单字段规范.md 日期类字段 + 编码规则日期形态枚举",
+      "negative": false
+    },
+    {
+      "case_id": "date-p02",
+      "kind": "date_shape",
+      "input": {
+        "value": "2024-03-01"
+      },
+      "expect": {
+        "known": true,
+        "shape": "YYYY_DASH_MM_DD"
+      },
+      "basis": "domain/dictionaries/医保结算清单字段规范.md 日期类字段 + 编码规则日期形态枚举",
+      "negative": false
+    },
+    {
+      "case_id": "date-p03",
+      "kind": "date_shape",
+      "input": {
+        "value": "2024-03-01 09:30:00"
+      },
+      "expect": {
+        "known": true,
+        "shape": "YYYY_MM_DD_HHMMSS"
+      },
+      "basis": "domain/dictionaries/医保结算清单字段规范.md 日期类字段 + 编码规则日期形态枚举",
+      "negative": false
+    },
+    {
+      "case_id": "date-p04",
+      "kind": "date_shape",
+      "input": {
+        "value": "45292"
+      },
+      "expect": {
+        "known": true,
+        "shape": "EXCEL_SERIAL"
+      },
+      "basis": "domain/dictionaries/医保结算清单字段规范.md 日期类字段 + 编码规则日期形态枚举",
+      "negative": false
+    },
+    {
+      "case_id": "date-p05",
+      "kind": "date_shape",
+      "input": {
+        "value": "1711900800"
+      },
+      "expect": {
+        "known": true,
+        "shape": "UNIX_SECONDS"
+      },
+      "basis": "domain/dictionaries/医保结算清单字段规范.md 日期类字段 + 编码规则日期形态枚举",
+      "negative": false
+    },
+    {
+      "case_id": "date-n01",
+      "kind": "date_shape",
+      "input": {
+        "value": "2024/03/01"
+      },
+      "expect": {
+        "known": false
+      },
+      "basis": "domain/dictionaries/医保结算清单字段规范.md：无法识别的日期按格式未知拒绝，不猜测",
+      "negative": true
+    },
+    {
+      "case_id": "date-n02",
+      "kind": "date_shape",
+      "input": {
+        "value": "昨天"
+      },
+      "expect": {
+        "known": false
+      },
+      "basis": "domain/dictionaries/医保结算清单字段规范.md：无法识别的日期按格式未知拒绝，不猜测",
+      "negative": true
+    },
+    {
+      "case_id": "date-n03",
+      "kind": "date_shape",
+      "input": {
+        "value": "2024年13月45日"
+      },
+      "expect": {
+        "known": false
+      },
+      "basis": "domain/dictionaries/医保结算清单字段规范.md：日期形态未知时拒绝，不猜测（值域校验属记录校验职责）",
+      "negative": true
+    },
+    {
+      "case_id": "qc-primary-1",
+      "kind": "settlement_qc",
+      "input": {
+        "主要诊断数": 2,
+        "主要诊断": "空"
+      },
+      "expect": {
+        "pass": false
+      },
+      "basis": "domain/cases/settlement_qc_cases.json（官方填写规范 + 地方DIP质控细则）｜主诊断唯一性：有且只有一个",
+      "negative": true
+    },
+    {
+      "case_id": "qc-primary-2",
+      "kind": "settlement_qc",
+      "input": {
+        "手术操作数": 3,
+        "主要手术操作": "空"
+      },
+      "expect": {
+        "pass": false
+      },
+      "basis": "domain/cases/settlement_qc_cases.json（官方填写规范 + 地方DIP质控细则）｜主手术操作唯一性",
+      "negative": true
+    },
+    {
+      "case_id": "qc-leave-2",
+      "kind": "settlement_qc",
+      "input": {
+        "离院方式": "2",
+        "拟接收机构名称": "空",
+        "拟接收机构代码": "空"
+      },
+      "expect": {
+        "pass": false
+      },
+      "basis": "domain/cases/settlement_qc_cases.json（官方填写规范 + 地方DIP质控细则）｜离院方式2/3联动必有值",
+      "negative": true
+    },
+    {
+      "case_id": "qc-code-name",
+      "kind": "settlement_qc",
+      "input": {
+        "诊断代码": "J45",
+        "诊断名称": "空"
+      },
+      "expect": {
+        "pass": false
+      },
+      "basis": "domain/cases/settlement_qc_cases.json（官方填写规范 + 地方DIP质控细则）｜名称与代码同时填报",
+      "negative": true
+    },
+    {
+      "case_id": "qc-icd-ok",
+      "kind": "settlement_qc",
+      "input": {
+        "诊断代码": "A090",
+        "诊断名称": "急性阑尾炎"
+      },
+      "expect": {
+        "pass": true
+      },
+      "basis": "domain/cases/settlement_qc_cases.json（官方填写规范 + 地方DIP质控细则）｜ICD-10结构与名称齐备",
+      "negative": false
+    },
+    {
+      "case_id": "qc-gender",
+      "kind": "settlement_qc",
+      "input": {
+        "性别": "男",
+        "诊断": "子宫肌瘤"
+      },
+      "expect": {
+        "pass": false
+      },
+      "basis": "domain/cases/settlement_qc_cases.json（官方填写规范 + 地方DIP质控细则）｜诊断与性别匹配",
+      "negative": true
+    },
+    {
+      "case_id": "entity-dup-1",
+      "kind": "entity",
+      "input": {
+        "rows": [
+          {
+            "pk": "K001",
+            "value": "A"
+          },
+          {
+            "pk": "K001",
+            "value": "B"
+          }
+        ],
+        "institution": "INST_A"
+      },
+      "expect": {
+        "reject": true,
+        "reason": "重复主键不折叠"
+      },
+      "basis": "domain/dictionaries/医保结算清单字段规范.md + spec.md §4 实体绑定",
+      "negative": true
+    },
+    {
+      "case_id": "entity-dup-2",
+      "kind": "entity",
+      "input": {
+        "rows": [
+          {
+            "pk": "K001",
+            "value": "A",
+            "institution": "INST_A"
+          },
+          {
+            "pk": "K001",
+            "value": "B",
+            "institution": "INST_B"
+          }
+        ]
+      },
+      "expect": {
+        "reject": false,
+        "reason": "跨机构同号主键不冲突"
+      },
+      "basis": "domain/dictionaries/医保结算清单字段规范.md + spec.md §4 实体绑定",
+      "negative": false
+    },
+    {
+      "case_id": "entity-empty-1",
+      "kind": "entity",
+      "input": {
+        "rows": [
+          {
+            "pk": "K002",
+            "value": ""
+          }
+        ],
+        "required_field": "value"
+      },
+      "expect": {
+        "reject": true,
+        "reason": "必填缺失不填默认值"
+      },
+      "basis": "domain/dictionaries/医保结算清单字段规范.md + spec.md §4 实体绑定",
+      "negative": true
+    },
+    {
+      "case_id": "entity-empty-2",
+      "kind": "entity",
+      "input": {
+        "rows": [
+          {
+            "pk": "K003",
+            "value": "  "
+          }
+        ],
+        "required_field": "value"
+      },
+      "expect": {
+        "reject": true,
+        "reason": "空白视同空值"
+      },
+      "basis": "domain/dictionaries/医保结算清单字段规范.md + spec.md §4 实体绑定",
+      "negative": true
+    },
+    {
+      "case_id": "icd10-p11",
+      "kind": "code_shape",
+      "input": {
+        "value": "F20001",
+        "kind": "ICD10"
+      },
+      "expect": {
+        "valid": true
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md（医保发〔2019〕55号附件）§1：1字母+2数字+3位数字=6位",
+      "negative": false
+    }
+  ]
+}

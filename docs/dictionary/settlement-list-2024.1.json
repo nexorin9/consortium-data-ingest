@@ -1,0 +1,1749 @@
+{
+  "version": "2024.1",
+  "source": "domain/dictionaries/医保结算清单字段规范.md（分区结构官方口径；193项明细未全文收录，补充项标经验推断）",
+  "partitions": {
+    "基本信息": 31,
+    "门诊慢特病诊疗信息": 6,
+    "住院诊疗信息": 58,
+    "医疗收费信息": 98
+  },
+  "fields": [
+    {
+      "field_code": "CLSXH",
+      "field_name": "清单流水号",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 32,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "JGBM",
+      "field_name": "定点医疗机构代码",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 22,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "JGMC",
+      "field_name": "定点医疗机构名称",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "YBJBDJ",
+      "field_name": "医保结算等级",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 2,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "YBLX",
+      "field_name": "医保类型",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 2,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "XM",
+      "field_name": "姓名",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 50,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "XB",
+      "field_name": "性别",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 1,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "CSRQ",
+      "field_name": "出生日期",
+      "partition": "基本信息",
+      "data_type": "date",
+      "length": 8,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "NL",
+      "field_name": "年龄",
+      "partition": "基本信息",
+      "data_type": "number",
+      "length": 4,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "MZ",
+      "field_name": "民族",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 2,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZJLX",
+      "field_name": "证件类别",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 2,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "ZJHM",
+      "field_name": "证件号码",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 18,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "ZY",
+      "field_name": "职业",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 2,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZZ",
+      "field_name": "住址",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 200,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "LXR",
+      "field_name": "联系人",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 50,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "LXDH",
+      "field_name": "联系电话",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 30,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "CBDDM",
+      "field_name": "参保地代码",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 6,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "TSRYLX",
+      "field_name": "特殊人员类型",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 2,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "XSETX",
+      "field_name": "新生儿入院类型",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 2,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "XSECSZT",
+      "field_name": "新生儿出生体重",
+      "partition": "基本信息",
+      "data_type": "number",
+      "length": 8,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "XSERYZT",
+      "field_name": "新生儿入院体重",
+      "partition": "基本信息",
+      "data_type": "number",
+      "length": 8,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "JB022",
+      "field_name": "基本信息补充项022（待对齐官方明细）",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "JB023",
+      "field_name": "基本信息补充项023（待对齐官方明细）",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "JB024",
+      "field_name": "基本信息补充项024（待对齐官方明细）",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "JB025",
+      "field_name": "基本信息补充项025（待对齐官方明细）",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "JB026",
+      "field_name": "基本信息补充项026（待对齐官方明细）",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "JB027",
+      "field_name": "基本信息补充项027（待对齐官方明细）",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "JB028",
+      "field_name": "基本信息补充项028（待对齐官方明细）",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "JB029",
+      "field_name": "基本信息补充项029（待对齐官方明细）",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "JB030",
+      "field_name": "基本信息补充项030（待对齐官方明细）",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "JB031",
+      "field_name": "基本信息补充项031（待对齐官方明细）",
+      "partition": "基本信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZDKB",
+      "field_name": "诊断科别",
+      "partition": "门诊慢特病诊疗信息",
+      "data_type": "string",
+      "length": 20,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "JZRQ",
+      "field_name": "就诊日期",
+      "partition": "门诊慢特病诊疗信息",
+      "data_type": "date",
+      "length": 8,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "ZDMC",
+      "field_name": "诊断名称",
+      "partition": "门诊慢特病诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "ZDM",
+      "field_name": "诊断代码",
+      "partition": "门诊慢特病诊疗信息",
+      "data_type": "string",
+      "length": 6,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "SSCZMC",
+      "field_name": "手术及操作名称",
+      "partition": "门诊慢特病诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SSCZDM",
+      "field_name": "手术及操作代码",
+      "partition": "门诊慢特病诊疗信息",
+      "data_type": "string",
+      "length": 6,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZYLX",
+      "field_name": "住院医疗类型",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 1,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "RYTJ",
+      "field_name": "入院途径",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 1,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "ZLFL",
+      "field_name": "治疗类别",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 1,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "RYSJ",
+      "field_name": "入院时间",
+      "partition": "住院诊疗信息",
+      "data_type": "datetime",
+      "length": 19,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "CYSJ",
+      "field_name": "出院时间",
+      "partition": "住院诊疗信息",
+      "data_type": "datetime",
+      "length": 19,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "RYKB",
+      "field_name": "入院科别",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 20,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "CYKB",
+      "field_name": "出院科别",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 20,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "SJZYTS",
+      "field_name": "实际住院天数",
+      "partition": "住院诊疗信息",
+      "data_type": "number",
+      "length": 4,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "MZZD",
+      "field_name": "门急诊诊断",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "MZDDM",
+      "field_name": "门急诊诊断代码",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 6,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZYZZD",
+      "field_name": "主要诊断",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "ZYZZDM",
+      "field_name": "主要诊断代码",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 6,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "QTZD",
+      "field_name": "其他诊断",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "QTZDM",
+      "field_name": "其他诊断代码",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 6,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZDDMJS",
+      "field_name": "诊断代码计数",
+      "partition": "住院诊疗信息",
+      "data_type": "number",
+      "length": 4,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SSCZ",
+      "field_name": "主要手术及操作",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SSCZDM2",
+      "field_name": "主要手术及操作代码",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 6,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SSRQ",
+      "field_name": "手术日期",
+      "partition": "住院诊疗信息",
+      "data_type": "date",
+      "length": 8,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "MZFS",
+      "field_name": "麻醉方式",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 2,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SSYSXM",
+      "field_name": "术者姓名",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 50,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "HXJSYJ",
+      "field_name": "呼吸机使用时间",
+      "partition": "住院诊疗信息",
+      "data_type": "number",
+      "length": 8,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "LZSYSJ",
+      "field_name": "颅脑损伤患者昏迷时间",
+      "partition": "住院诊疗信息",
+      "data_type": "number",
+      "length": 8,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ICU",
+      "field_name": "重症监护病房类型",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 2,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "LYFS",
+      "field_name": "离院方式",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 1,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "NJRYJGMC",
+      "field_name": "拟接收机构名称",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "NJRYJGDM",
+      "field_name": "拟接收机构代码",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 22,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY027",
+      "field_name": "住院诊疗信息补充项027（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY028",
+      "field_name": "住院诊疗信息补充项028（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY029",
+      "field_name": "住院诊疗信息补充项029（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY030",
+      "field_name": "住院诊疗信息补充项030（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY031",
+      "field_name": "住院诊疗信息补充项031（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY032",
+      "field_name": "住院诊疗信息补充项032（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY033",
+      "field_name": "住院诊疗信息补充项033（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY034",
+      "field_name": "住院诊疗信息补充项034（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY035",
+      "field_name": "住院诊疗信息补充项035（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY036",
+      "field_name": "住院诊疗信息补充项036（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY037",
+      "field_name": "住院诊疗信息补充项037（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY038",
+      "field_name": "住院诊疗信息补充项038（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY039",
+      "field_name": "住院诊疗信息补充项039（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY040",
+      "field_name": "住院诊疗信息补充项040（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY041",
+      "field_name": "住院诊疗信息补充项041（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY042",
+      "field_name": "住院诊疗信息补充项042（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY043",
+      "field_name": "住院诊疗信息补充项043（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY044",
+      "field_name": "住院诊疗信息补充项044（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY045",
+      "field_name": "住院诊疗信息补充项045（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY046",
+      "field_name": "住院诊疗信息补充项046（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY047",
+      "field_name": "住院诊疗信息补充项047（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY048",
+      "field_name": "住院诊疗信息补充项048（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY049",
+      "field_name": "住院诊疗信息补充项049（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY050",
+      "field_name": "住院诊疗信息补充项050（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY051",
+      "field_name": "住院诊疗信息补充项051（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY052",
+      "field_name": "住院诊疗信息补充项052（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY053",
+      "field_name": "住院诊疗信息补充项053（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY054",
+      "field_name": "住院诊疗信息补充项054（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY055",
+      "field_name": "住院诊疗信息补充项055（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY056",
+      "field_name": "住院诊疗信息补充项056（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY057",
+      "field_name": "住院诊疗信息补充项057（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZY058",
+      "field_name": "住院诊疗信息补充项058（待对齐官方明细）",
+      "partition": "住院诊疗信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "JSQJ",
+      "field_name": "结算期间",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 20,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "JEHJ",
+      "field_name": "金额合计",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "JFLX",
+      "field_name": "甲类药物费用",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "YFLX",
+      "field_name": "乙类药物费用",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZFFY",
+      "field_name": "自费费用",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "QTFF",
+      "field_name": "其他费用",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "CF",
+      "field_name": "床位费",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZCF",
+      "field_name": "诊察费",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "JCF",
+      "field_name": "检查费",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "HYF",
+      "field_name": "化验费",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZLF",
+      "field_name": "治疗费",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SSF",
+      "field_name": "手术费",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "HLF",
+      "field_name": "护理费",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "WSCLF",
+      "field_name": "卫生材料费",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "XYF",
+      "field_name": "西药费",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZYYPF",
+      "field_name": "中药饮片费",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "ZCYF",
+      "field_name": "中成药费",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "YBZTZF",
+      "field_name": "医保统筹基金支付",
+      "partition": "医疗收费信息",
+      "data_type": "number",
+      "length": 14,
+      "charset": "UTF-8",
+      "required": true
+    },
+    {
+      "field_code": "SF019",
+      "field_name": "医疗收费信息补充项019（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF020",
+      "field_name": "医疗收费信息补充项020（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF021",
+      "field_name": "医疗收费信息补充项021（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF022",
+      "field_name": "医疗收费信息补充项022（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF023",
+      "field_name": "医疗收费信息补充项023（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF024",
+      "field_name": "医疗收费信息补充项024（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF025",
+      "field_name": "医疗收费信息补充项025（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF026",
+      "field_name": "医疗收费信息补充项026（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF027",
+      "field_name": "医疗收费信息补充项027（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF028",
+      "field_name": "医疗收费信息补充项028（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF029",
+      "field_name": "医疗收费信息补充项029（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF030",
+      "field_name": "医疗收费信息补充项030（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF031",
+      "field_name": "医疗收费信息补充项031（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF032",
+      "field_name": "医疗收费信息补充项032（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF033",
+      "field_name": "医疗收费信息补充项033（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF034",
+      "field_name": "医疗收费信息补充项034（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF035",
+      "field_name": "医疗收费信息补充项035（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF036",
+      "field_name": "医疗收费信息补充项036（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF037",
+      "field_name": "医疗收费信息补充项037（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF038",
+      "field_name": "医疗收费信息补充项038（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF039",
+      "field_name": "医疗收费信息补充项039（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF040",
+      "field_name": "医疗收费信息补充项040（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF041",
+      "field_name": "医疗收费信息补充项041（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF042",
+      "field_name": "医疗收费信息补充项042（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF043",
+      "field_name": "医疗收费信息补充项043（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF044",
+      "field_name": "医疗收费信息补充项044（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF045",
+      "field_name": "医疗收费信息补充项045（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF046",
+      "field_name": "医疗收费信息补充项046（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF047",
+      "field_name": "医疗收费信息补充项047（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF048",
+      "field_name": "医疗收费信息补充项048（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF049",
+      "field_name": "医疗收费信息补充项049（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF050",
+      "field_name": "医疗收费信息补充项050（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF051",
+      "field_name": "医疗收费信息补充项051（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF052",
+      "field_name": "医疗收费信息补充项052（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF053",
+      "field_name": "医疗收费信息补充项053（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF054",
+      "field_name": "医疗收费信息补充项054（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF055",
+      "field_name": "医疗收费信息补充项055（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF056",
+      "field_name": "医疗收费信息补充项056（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF057",
+      "field_name": "医疗收费信息补充项057（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF058",
+      "field_name": "医疗收费信息补充项058（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF059",
+      "field_name": "医疗收费信息补充项059（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF060",
+      "field_name": "医疗收费信息补充项060（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF061",
+      "field_name": "医疗收费信息补充项061（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF062",
+      "field_name": "医疗收费信息补充项062（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF063",
+      "field_name": "医疗收费信息补充项063（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF064",
+      "field_name": "医疗收费信息补充项064（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF065",
+      "field_name": "医疗收费信息补充项065（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF066",
+      "field_name": "医疗收费信息补充项066（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF067",
+      "field_name": "医疗收费信息补充项067（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF068",
+      "field_name": "医疗收费信息补充项068（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF069",
+      "field_name": "医疗收费信息补充项069（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF070",
+      "field_name": "医疗收费信息补充项070（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF071",
+      "field_name": "医疗收费信息补充项071（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF072",
+      "field_name": "医疗收费信息补充项072（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF073",
+      "field_name": "医疗收费信息补充项073（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF074",
+      "field_name": "医疗收费信息补充项074（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF075",
+      "field_name": "医疗收费信息补充项075（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF076",
+      "field_name": "医疗收费信息补充项076（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF077",
+      "field_name": "医疗收费信息补充项077（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF078",
+      "field_name": "医疗收费信息补充项078（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF079",
+      "field_name": "医疗收费信息补充项079（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF080",
+      "field_name": "医疗收费信息补充项080（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF081",
+      "field_name": "医疗收费信息补充项081（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF082",
+      "field_name": "医疗收费信息补充项082（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF083",
+      "field_name": "医疗收费信息补充项083（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF084",
+      "field_name": "医疗收费信息补充项084（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF085",
+      "field_name": "医疗收费信息补充项085（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF086",
+      "field_name": "医疗收费信息补充项086（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF087",
+      "field_name": "医疗收费信息补充项087（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF088",
+      "field_name": "医疗收费信息补充项088（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF089",
+      "field_name": "医疗收费信息补充项089（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF090",
+      "field_name": "医疗收费信息补充项090（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF091",
+      "field_name": "医疗收费信息补充项091（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF092",
+      "field_name": "医疗收费信息补充项092（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF093",
+      "field_name": "医疗收费信息补充项093（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF094",
+      "field_name": "医疗收费信息补充项094（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF095",
+      "field_name": "医疗收费信息补充项095（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF096",
+      "field_name": "医疗收费信息补充项096（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF097",
+      "field_name": "医疗收费信息补充项097（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    },
+    {
+      "field_code": "SF098",
+      "field_name": "医疗收费信息补充项098（待对齐官方明细）",
+      "partition": "医疗收费信息",
+      "data_type": "string",
+      "length": 100,
+      "charset": "UTF-8",
+      "required": false
+    }
+  ]
+}

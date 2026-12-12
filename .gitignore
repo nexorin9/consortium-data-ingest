@@ -1,0 +1,43 @@
+# ---- 凭据与本地环境（绝不入库）----
+.env
+.env.local
+*.pem
+*.key
+
+# ---- Python / Node 生态残留（桌面交付不需要，保留以防脚本化工具链引入）----
+venv/
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- 构建产物 ----
+target/
+dist/
+build/
+coverage/
+*.class
+dependency-reduced-pom.xml
+
+# ---- 运行时数据与日志 ----
+data/
+logs/
+tmp/
+temp/
+.cache/
+*.log
+*.tmp
+*.temp
+
+# ---- round 元数据（不属于项目）----
+score.json
+
+# ---- IDE ----
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# 注意：qrcode.jpg 是 README 关注区块引用的仓库资源，**不得**被排除。

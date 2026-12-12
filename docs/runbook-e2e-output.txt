@@ -1,0 +1,19 @@
+[1] 样例导出：2200 行 × 9 列，编码 UTF-8
+[2] 机械反推：9 个源列候选，字典版本 2024.1
+[3] 映射建议：0 条采纳（确定性路径）
+[4] 人工逐条确认：9/9 条已确认（演示人工改判路径）
+[4] 三份 JSON 落盘：C:\Users\i5\AppData\Local\Temp\cdi-runbook\connections
+[stub] 收到写出站 #1 Idempotency-Key=12bf0b9004414a18cb69aa8e01f878021eed72c5236a350ccae582b6a0f6c236 records=500
+[stub] 收到写出站 #2 Idempotency-Key=12bf0b9004414a18cb69aa8e01f878021eed72c5236a350ccae582b6a0f6c236 records=500
+[stub] 收到写出站 #3 Idempotency-Key=12bf0b9004414a18cb69aa8e01f878021eed72c5236a350ccae582b6a0f6c236 records=500
+[stub] 收到写出站 #4 Idempotency-Key=12bf0b9004414a18cb69aa8e01f878021eed72c5236a350ccae582b6a0f6c236 records=500
+[stub] 收到写出站 #5 Idempotency-Key=12bf0b9004414a18cb69aa8e01f878021eed72c5236a350ccae582b6a0f6c236 records=200
+[5] 同步完成：完成
+[6] 整改清单：C:\Users\i5\AppData\Local\Temp\cdi-runbook\runs\INST_E2E\BATCH_RUNBOOK_001\remediation-list.csv
+=== 四组数字 ===
+接收行数：2200
+拒收行数：0
+拒收原因类别：0
+游标位置：2200
+写出站调用次数：5
+产物路径：C:\Users\i5\AppData\Local\Temp\cdi-runbook\runs\INST_E2E\BATCH_RUNBOOK_001
